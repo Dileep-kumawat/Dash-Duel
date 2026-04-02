@@ -7,7 +7,7 @@
 ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝   ╚═════╝  ╚═════╝ ╚══════╝╚══════╝
 ```
 
-> **A real-time, 2-player competitive platformer race — built on a fully authoritative server with client-side prediction and interpolation.**
+> **A real-time, 2-player competitive platformer race - built on a fully authoritative server with client-side prediction and interpolation.**
 
 ---
 
@@ -16,6 +16,8 @@
 Dash Duel is a browser-based, head-to-head platformer race. Two players connect from anywhere in the world, spawn on the left side of a shared 2D level, and sprint — leaping across pits, climbing platforms, and outmaneuvering each other — to reach the **★ golden finish flag** first.
 
 There are no weapons, no power-ups, no gimmicks. Just pure platforming skill and a ruthless race to the end.
+
+Live Link :- https://dash-duel-l3qv.onrender.com/
 
 ---
 
@@ -134,11 +136,11 @@ Dash Duel implements the **gold standard** of real-time multiplayer: a fully aut
 │  Client (Your Browser)              Server (Node.js)             │
 │  ──────────────────────             ─────────────────────────    │
 │                                                                  │
-│  ① Key pressed (16ms render loop)                               │
-│  ② Build input packet:             ③ Receive input:             │
+│  ① Key pressed (16ms render loop)                                │
+│  ② Build input packet:             ③ Receive input:              │
 │     { seq:42,                          queue it per-player       │
 │       left: false,                                               │
-│       right: true,                 ④ Every 50ms (20 Hz tick):   │
+│       right: true,                 ④ Every 50ms (20 Hz tick):    │
 │       jump: false }                    drain all input queues    │
 │                          ─────────►   applyInput(player, inp)    │
 │                                       echo lastProcessedInput    │
@@ -154,7 +156,7 @@ Dash Duel implements the **gold standard** of real-time multiplayer: a fully aut
 │     c) re-simulate remaining                                     │
 │        pending inputs → "now"                                    │
 │                                                                  │
-│  ⑤ Remote player:                                               │
+│  ⑤ Remote player:                                                │
 │     INTERPOLATION                                                │
 │     buffer 30 snapshots                                          │
 │     render at (now − 100ms)                                      │
